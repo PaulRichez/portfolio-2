@@ -186,7 +186,7 @@ export default ({ strapi }) => ({
           {
             name: "aparté",
             website: "https://apartejs.dev",
-            tagline: "v1.1 stable · 39 paquets npm",
+            tagline: "v1 stable · 45 paquets npm",
             descriptions: [
               "Bibliothèque de chat IA en Web Components, sans framework imposé : React, Vue, Svelte, Angular ou HTML seul, branchée à n'importe quel LLM.",
               "Noyau sans dépendance, boucle d'agent dans la page ou côté serveur, validation humaine des appels d'outils.",

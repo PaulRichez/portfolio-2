@@ -12,11 +12,13 @@
 const { buildLines, linesToText, bucketSkills, langLabel } = require('./cv-document');
 
 type FileLanguage = 'markdown' | 'typescript' | 'json' | 'dotenv' | 'pdf' | 'demo' | 'text';
-interface VfsFile { path: string; language: FileLanguage; content: string; }
+interface VfsFile { path: string; language: FileLanguage; content: string; icon?: string; }
 interface VfsNode { name: string; path: string; type: 'dir' | 'file'; children?: VfsNode[]; }
 
 const CACHE_TTL = 5 * 60 * 1000;
-let cache: { at: number; payload: { tree: VfsNode[]; files: VfsFile[] } } | null = null;
+/** `techIcons` : nom de techno → logo servi par le front (chemin d'asset). */
+interface VfsPayload { tree: VfsNode[]; files: VfsFile[]; techIcons: Record<string, string>; }
+let cache: { at: number; payload: VfsPayload } | null = null;
 
 /* ---- Helpers ---- */
 const slugify = (s: string) =>
@@ -77,10 +79,18 @@ function readmeMd(me: any, cvUrl: string): string {
 
 - **Apps web fullstack** — front + back, du prototype à la production.
 - **Intégration d'IA produit** — assistants conversationnels, chat, jusqu'au LLM **100 % navigateur**.
-- **Open-source** — plus de 40 packages npm publiés, dont la suite **aparté** et **DevKit for Strapi**.
+- **Open-source** — plus de 50 packages npm publiés, dont **aparté** et sa suite.
 - **De bout en bout** — architecture, API, DevOps, déploiement.
 
 ## 🌟 Projet phare
+
+**aparté** — le chat IA en Web Components qui se pose sur n'importe quel site, avec React, Vue, Svelte, Angular ou sans framework. L'assistant à droite, c'est lui. → [voir le projet](/projects/packages/aparte)
+
+**Construits avec aparté** : [n8n-chat](/projects/packages/n8n-chat) · [aparté pour Laravel](/projects/packages/aparte-pour-laravel) · [monaparté](/projects/apps/monaparte) · [bonaparte](/projects/apps/bonaparte)
+
+## 🛒 Mes produits
+
+**aparté Desk pour Filament** — quand l'IA ne sait plus répondre, elle passe la main : quelqu'un de l'équipe reprend la conversation, dans le même chat. → [voir le projet](/projects/apps/aparte-desk-pour-filament)
 
 **DevKit for Strapi** — l'extension VS Code et le serveur MCP qui donnent à l'éditeur, et aux agents IA, une compréhension exacte d'un projet Strapi. → [voir le projet](/projects/packages/devkit-for-strapi)
 
@@ -175,7 +185,9 @@ function projectMd(p: any): string {
   const links: string[] = [];
   if (p.link_demo) links.push(`- [🔗 Démo](${httpify(p.link_demo)})`);
   if (p.github_link) links.push(`- [💻 Code source](${httpify(p.github_link)})`);
-  if (p.link_npm) links.push(`- [📦 npm](${httpify(p.link_npm)})`);
+  // Le champ `link_npm` accueille aussi les paquets Composer : le libellé suit l'adresse.
+  const registry = String(p.link_npm || '').includes('packagist.org') ? 'Packagist' : 'npm';
+  if (p.link_npm) links.push(`- [📦 ${registry}](${httpify(p.link_npm)})`);
   if (links.length) lines.push('## Liens', '', ...links, '');
   return lines.join('\n');
 }
@@ -221,12 +233,16 @@ export default ({ strapi }: { strapi: any }) => ({
       sort: { ranking: 'asc' },
     })) || [];
 
+    const codings: any[] = (await strapi.entityService.findMany('api::coding.coding', { fields: ['name', 'icon'] })) || [];
+    const techIcons: Record<string, string> = {};
+    codings.forEach((c: any) => { if (String(c.icon || '').startsWith('assets/')) techIcons[c.name] = c.icon; });
+
     // Route interne du front (vue PDF de l'IDE, avec son bouton de téléchargement).
     // Lien relatif → correct en dev comme en prod, aucune URL serveur à configurer.
     const cvUrl = '/cv/cv';
     const files: VfsFile[] = [];
-    const add = (path: string, content: string) =>
-      files.push({ path, language: languageOf(path), content });
+    const add = (path: string, content: string, icon?: string) =>
+      files.push({ path, language: languageOf(path), content, ...(icon ? { icon } : {}) });
 
     add('README.md', readmeMd(me, cvUrl));
     add('contact.md', contactMd(me));
@@ -243,8 +259,10 @@ export default ({ strapi }: { strapi: any }) => ({
       add(`experience/${slug}.md`, experienceMd(e));
     });
 
-    // Sous-dossiers par type : packages (npm), landings (self-hosted), apps (le reste).
+    // Sous-dossiers par type : packages (npm, Packagist), landings (self-hosted), apps (le reste),
+    // archives (anciens projets, marqués `archived`).
     const projectCategory = (p: any): string => {
+      if (p.archived) return 'archives';
       if (p.link_npm) return 'packages';
       if (typeof p.link_demo === 'string' && p.link_demo.includes('//api.paulrichez.fr/')) return 'landings';
       return 'apps';
@@ -255,7 +273,9 @@ export default ({ strapi }: { strapi: any }) => ({
       let slug = slugify(p.title);
       while (usedProj.has(`${cat}/${slug}`)) slug += '-1';
       usedProj.add(`${cat}/${slug}`);
-      add(`projects/${cat}/${slug}.md`, projectMd(p));
+      // Icône du projet, sinon le logo de sa première techno.
+      const icon = p.icon || techIcons[p.codings?.[0]?.name];
+      add(`projects/${cat}/${slug}.md`, projectMd(p), icon);
       // Landing self-hostée : on ajoute un fichier ".demo" (la vraie URL) rendu en
       // iframe dans l'éditeur → démo intégrée au site, pas un simple lien externe.
       if (cat === 'landings' && p.link_demo) add(`projects/${cat}/${slug}-live.demo`, p.link_demo);
@@ -269,7 +289,7 @@ export default ({ strapi }: { strapi: any }) => ({
       add(`education/${slug}.md`, educationMd(d));
     });
 
-    const payload = { tree: buildTree(files.map((f) => f.path)), files };
+    const payload = { tree: buildTree(files.map((f) => f.path)), files, techIcons };
     cache = { at: now, payload };
     return payload;
   },
