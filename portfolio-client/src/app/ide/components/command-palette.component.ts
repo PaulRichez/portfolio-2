@@ -5,12 +5,13 @@ import { Router } from '@angular/router';
 import { IdeStateService } from '../services/ide-state.service';
 import { VfsService } from '../services/vfs.service';
 import { VfsNode, urlForFile } from '../models';
-import { fileIcon } from '../ide-icons';
+import { FileIconComponent } from './file-icon.component';
 
 /** Command palette façon VS Code (Ctrl/Cmd+P) : ouverture rapide de fichier. */
 @Component({
   selector: 'ide-command-palette',
   standalone: true,
+  imports: [FileIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="backdrop" (click)="close()"></div>
@@ -21,7 +22,7 @@ import { fileIcon } from '../ide-icons';
         @for (f of filtered(); track f.path; let i = $index) {
           <div class="row" [class.active]="i === active()"
                (mouseenter)="active.set(i)" (click)="open(f.path)">
-            <i class="codicon" [class]="'codicon ' + icon(f).icon" [style.color]="icon(f).color"></i>
+            <ide-file-icon [path]="f.path" />
             <span class="name">{{ f.name }}</span>
             <span class="dir">{{ dir(f.path) }}</span>
           </div>
@@ -84,7 +85,6 @@ export class CommandPaletteComponent {
     afterNextRender(() => this.input()?.nativeElement.focus());
   }
 
-  icon(f: VfsNode) { return fileIcon(f.name); }
   dir(path: string) { const i = path.lastIndexOf('/'); return i >= 0 ? path.slice(0, i) : ''; }
 
   onInput(e: Event): void {

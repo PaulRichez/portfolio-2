@@ -124,7 +124,7 @@ export class IdeShellComponent {
     if (path) {
       this.state.open(path);
     } else {
-      this.router.navigateByUrl(urlForFile(ROOT_FILE), { replaceUrl: true });
+      this.router.navigateByUrl(this.vfs.archivedUrl(clean) ?? urlForFile(ROOT_FILE), { replaceUrl: true });
     }
   }
 }

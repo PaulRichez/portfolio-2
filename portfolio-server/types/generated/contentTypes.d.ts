@@ -538,12 +538,14 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    archived: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     codings: Schema.Attribute.Relation<'manyToMany', 'api::coding.coding'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     description: Schema.Attribute.RichText;
     github_link: Schema.Attribute.String;
+    icon: Schema.Attribute.String;
     image: Schema.Attribute.Text;
     link_demo: Schema.Attribute.String;
     link_npm: Schema.Attribute.String;

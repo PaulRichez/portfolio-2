@@ -13,6 +13,7 @@ export interface VfsFile {
   path: string;
   language: FileLanguage;
   content: string;         // vide pour les pdf (rendus via iframe)
+  icon?: string;           // image propre au fichier (projets) ; sinon icône selon l'extension
 }
 
 export type ThemeMode = 'system' | 'dark' | 'light';

@@ -38,6 +38,13 @@
     },
     "ranking": {
       "type": "integer"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "archived": {
+      "type": "boolean",
+      "default": false
     }
   }
 }

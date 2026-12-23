@@ -3,19 +3,18 @@ import { Router } from '@angular/router';
 import { IdeStateService } from '../services/ide-state.service';
 import { VfsService } from '../services/vfs.service';
 import { VfsNode, urlForFile } from '../models';
-import { fileIcon } from '../ide-icons';
+import { FileIconComponent } from './file-icon.component';
 
 interface Row {
   node: VfsNode;
   depth: number;
-  icon: string;
-  color: string;
 }
 
 @Component({
   selector: 'ide-explorer',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [FileIconComponent],
   template: `
     <div class="workspace" (click)="rootOpen.set(!rootOpen())">
       <i class="codicon" [class.codicon-chevron-down]="rootOpen()" [class.codicon-chevron-right]="!rootOpen()"></i>
@@ -35,7 +34,7 @@ interface Row {
                [class.codicon-folder-opened]="expanded().has(row.node.path)"
                [class.codicon-folder]="!expanded().has(row.node.path)"></i>
           } @else {
-            <i class="codicon file" [class]="'codicon ' + row.icon" [style.color]="row.color"></i>
+            <ide-file-icon class="file" [path]="row.node.path" />
           }
           <span class="name">{{ row.node.name }}</span>
         </div>
@@ -67,14 +66,13 @@ export class ExplorerComponent {
   private readonly router = inject(Router);
 
   readonly rootOpen = signal(true);
-  readonly expanded = signal<Set<string>>(new Set(['cv', 'experience', 'projects']));
+  readonly expanded = signal<Set<string>>(new Set(['cv', 'projects', 'projects/apps', 'projects/packages']));
 
   readonly rows = computed<Row[]>(() => {
     const out: Row[] = [];
     const walk = (nodes: VfsNode[], depth: number) => {
       for (const node of nodes) {
-        const { icon, color } = node.type === 'file' ? fileIcon(node.name) : { icon: '', color: '' };
-        out.push({ node, depth, icon, color });
+        out.push({ node, depth });
         if (node.type === 'dir' && this.expanded().has(node.path) && node.children) {
           walk(node.children, depth + 1);
         }

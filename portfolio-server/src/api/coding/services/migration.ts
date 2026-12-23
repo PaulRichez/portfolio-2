@@ -11,91 +11,91 @@ export default ({ strapi }) => ({
         {
           name: "HTML",
           category: "frontend_languages",
-          icon: "https://cdn.simpleicons.org/html5",
+          icon: "assets/images/tech/html.svg",
           ranking: 5
         },
         {
           name: "CSS",
           category: "frontend_languages",
-          icon: "https://cdn.simpleicons.org/css3",
+          icon: "assets/images/tech/css.svg",
           ranking: 6
         },
         {
           name: "JavaScript",
           category: "frontend_languages",
-          icon: "https://cdn.simpleicons.org/javascript",
+          icon: "assets/images/tech/javascript.svg",
           ranking: 3
         },
         {
           name: "Angular",
           category: "frontend_frameworks",
-          icon: "https://cdn.simpleicons.org/angular",
+          icon: "assets/images/tech/angular.svg",
           ranking: 1
         },
         {
           name: "React",
           category: "frontend_frameworks",
-          icon: "https://cdn.simpleicons.org/react",
+          icon: "assets/images/tech/react.svg",
           ranking: 4
         },
         {
           name: "Vue.js",
           category: "frontend_frameworks",
-          icon: "https://cdn.simpleicons.org/vuedotjs",
+          icon: "assets/images/tech/vue-js.svg",
           ranking: 4
         },
         {
           name: "Strapi",
           category: "backend",
-          icon: "https://cdn.simpleicons.org/strapi",
+          icon: "assets/images/tech/strapi.svg",
           ranking: 2
         },
         {
           name: "Node.js",
           category: "backend",
-          icon: "https://cdn.simpleicons.org/nodedotjs",
+          icon: "assets/images/tech/node-js.svg",
           ranking: 2
         },
         {
           name: "PostgreSQL",
           category: "databases",
-          icon: "https://cdn.simpleicons.org/postgresql",
+          icon: "assets/images/tech/postgresql.svg",
           ranking: 4
         },
         {
           name: "Docker",
           category: "tools",
-          icon: "https://cdn.simpleicons.org/docker",
+          icon: "assets/images/tech/docker.svg",
           ranking: 5
         },
         {
           name: "Ollama",
           category: "ai",
-          icon: "https://cdn.simpleicons.org/ollama",
+          icon: "assets/images/tech/ollama.svg",
           ranking: 2
         },
         {
           name: "LangChain",
           category: "ai",
-          icon: "https://cdn.simpleicons.org/langchain",
+          icon: "assets/images/tech/langchain.svg",
           ranking: 2
         },
         {
           name: "Zhipu AI",
           category: "ai",
-          icon: "https://cdn.simpleicons.org/openai",
+          icon: "assets/images/tech/zhipu-ai.svg",
           ranking: 3
         },
         {
           name: "ChromaDB",
           category: "ai",
-          icon: "https://cdn.simpleicons.org/chroma",
+          icon: "assets/images/tech/default.svg",
           ranking: 3
         },
         {
           name: "Java",
           category: "backend",
-          icon: "https://cdn.simpleicons.org/openjdk",
+          icon: "assets/images/tech/java.svg",
           ranking: 5
         },
         {
@@ -113,74 +113,134 @@ export default ({ strapi }) => ({
         {
           name: "PrimeNG",
           category: "frontend_libraries",
-          icon: "https://www.primefaces.org/primeng/assets/showcase/images/primeng-logo.svg",
+          icon: "assets/images/tech/primeng.svg",
           ranking: 2
         },
         {
           name: "Nebular",
           category: "frontend_libraries",
-          icon: "https://akveo.github.io/nebular/assets/images/nebular-logo-300.png",
+          icon: "assets/images/tech/default.svg",
           ranking: 3
         },
         {
           name: "ECharts",
           category: "frontend_libraries",
-          icon: "https://cdn.simpleicons.org/apacheecharts",
+          icon: "assets/images/tech/echarts.svg",
           ranking: 2
         },
         {
           name: "TypeScript",
           category: "frontend_languages",
-          icon: "https://cdn.simpleicons.org/typescript",
+          icon: "assets/images/tech/typescript.svg",
           ranking: 2
         },
         {
           name: "Astro",
           category: "frontend_frameworks",
-          icon: "https://cdn.simpleicons.org/astro",
+          icon: "assets/images/tech/astro.svg",
           ranking: 3
         },
         {
           name: "Next.js",
           category: "frontend_frameworks",
-          icon: "https://cdn.simpleicons.org/nextdotjs/ffffff",
+          icon: "assets/images/tech/next-js.svg",
           ranking: 3
         },
         {
           name: "Tailwind CSS",
           category: "frontend_libraries",
-          icon: "https://cdn.simpleicons.org/tailwindcss",
+          icon: "assets/images/tech/tailwind-css.svg",
           ranking: 1
         },
         {
           name: "Vite",
           category: "tools",
-          icon: "https://cdn.simpleicons.org/vite",
+          icon: "assets/images/tech/vite.svg",
           ranking: 3
         },
         {
           name: "Transformers.js",
           category: "ai",
-          icon: "https://cdn.simpleicons.org/huggingface",
+          icon: "assets/images/tech/transformers-js.svg",
           ranking: 1
         },
         {
           name: "ONNX Runtime",
           category: "ai",
-          icon: "https://cdn.simpleicons.org/onnx",
+          icon: "assets/images/tech/onnx-runtime.svg",
           ranking: 2
         },
         {
           name: "Web Components",
           category: "frontend_libraries",
-          icon: "https://cdn.simpleicons.org/webcomponentsdotorg",
+          icon: "assets/images/tech/web-components.svg",
           ranking: 2
         },
         {
           name: "MCP",
           category: "ai",
-          icon: "https://cdn.simpleicons.org/modelcontextprotocol",
+          icon: "assets/images/tech/mcp.svg",
           ranking: 1
+        },
+        {
+          name: "PHP",
+          category: "backend",
+          icon: "assets/images/tech/php.svg",
+          ranking: 3
+        },
+        {
+          name: "Laravel",
+          category: "backend",
+          icon: "assets/images/tech/laravel.svg",
+          ranking: 3
+        },
+        {
+          name: "Livewire",
+          category: "backend",
+          icon: "assets/images/tech/livewire.svg",
+          ranking: 3
+        },
+        {
+          name: "Filament",
+          category: "backend",
+          icon: "assets/images/tech/filament.svg",
+          ranking: 3
+        },
+        {
+          name: "Electron",
+          category: "tools",
+          icon: "assets/images/tech/electron.svg",
+          ranking: 3
+        },
+        {
+          name: "WebAssembly",
+          category: "tools",
+          icon: "assets/images/tech/webassembly.svg",
+          ranking: 3
+        },
+        {
+          name: "n8n",
+          category: "tools",
+          icon: "assets/images/tech/n8n.svg",
+          ranking: 3
+        },
+        {
+          name: "Kotlin",
+          category: "other_languages",
+          icon: "assets/images/tech/kotlin.svg",
+          ranking: 3
+        },
+        {
+          name: "Swift",
+          category: "other_languages",
+          icon: "assets/images/tech/swift.svg",
+          ranking: 3
+        },
+        {
+          name: "WebGL",
+          category: "frontend_libraries",
+          icon: "assets/images/tech/webgl.svg",
+          ranking: 3
         }
       ];
 

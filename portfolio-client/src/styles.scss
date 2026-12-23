@@ -136,7 +136,17 @@ html.app-dark {
   table { border-collapse: collapse; margin: .8em 0; width: 100%; }
   th, td { border: 1px solid var(--ide-border); padding: 6px 12px; text-align: left; }
   th { background: var(--ide-hover); }
-  img { max-width: 100%; border-radius: 6px; }
+  img { max-width: 100%; border-radius: 8px; border: 1px solid var(--ide-border); box-shadow: 0 6px 20px rgb(0 0 0 / .18); }
+
+  /* Section « Stack » : une pastille par techno, avec son logo */
+  .tech-stack {
+    display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none;
+    li {
+      display: inline-flex; align-items: center; gap: 7px; margin: 0; padding: 4px 10px;
+      border: 1px solid var(--ide-border); border-radius: 6px; background: var(--ide-hover); font-size: 13px;
+    }
+    img { width: 16px; height: 16px; border: 0; border-radius: 0; box-shadow: none; }
+  }
 }
 
 /* Scrollbars fines façon VS Code */

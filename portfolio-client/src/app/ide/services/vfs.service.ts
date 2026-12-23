@@ -17,6 +17,8 @@ export class VfsService {
   readonly tree = signal<VfsNode[]>([]);
   readonly loaded = signal(false);
   readonly failed = signal(false);
+  /** Nom de techno → logo, pour la section « Stack » des fiches. */
+  readonly techIcons = signal<Record<string, string>>({});
 
   private readonly filesByPath = signal<Record<string, VfsFile>>({});
   private readonly pathSet = computed(() => new Set(Object.keys(this.filesByPath())));
@@ -29,12 +31,13 @@ export class VfsService {
 
   load(): void {
     if (this.loaded()) return;
-    this.http.get<{ tree: VfsNode[]; files: VfsFile[] }>(this.base).subscribe({
+    this.http.get<{ tree: VfsNode[]; files: VfsFile[]; techIcons?: Record<string, string> }>(this.base).subscribe({
       next: (res) => {
         this.tree.set(res.tree ?? []);
         const map: Record<string, VfsFile> = {};
         for (const f of res.files ?? []) map[f.path] = f;
         this.filesByPath.set(map);
+        this.techIcons.set(res.techIcons ?? {});
         this.loaded.set(true);
       },
       error: () => { this.failed.set(true); this.loaded.set(true); },
@@ -49,5 +52,11 @@ export class VfsService {
   pathForUrl(url: string): string | null {
     const clean = url.split('?')[0].split('#')[0].replace(/\/$/, '') || '/';
     return this.urlMap()[clean] ?? null;
+  }
+
+  /** Ancienne adresse d'un projet passé dans projects/archives → sa nouvelle URL, ou null. */
+  archivedUrl(url: string): string | null {
+    const moved = url.replace(/\/$/, '').replace(/^\/projects\/[^/]+\//, '/projects/archives/');
+    return this.urlMap()[moved] ? moved : null;
   }
 }

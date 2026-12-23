@@ -2,17 +2,18 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { IdeStateService } from '../services/ide-state.service';
 import { urlForFile } from '../models';
-import { fileIcon } from '../ide-icons';
+import { FileIconComponent } from './file-icon.component';
 
 @Component({
   selector: 'ide-tab-bar',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [FileIconComponent],
   template: `
     @for (path of state.tabs(); track path) {
       <div class="tab" [class.active]="state.activePath() === path"
            (click)="activate(path)" (mousedown)="onMouseDown($event, path)" [title]="path">
-        <i class="codicon" [class]="'codicon ' + icon(path).icon" [style.color]="icon(path).color"></i>
+        <ide-file-icon [path]="path" />
         <span class="name">{{ name(path) }}</span>
         <button class="close" (click)="close($event, path)" aria-label="Fermer l'onglet">
           <i class="codicon codicon-close"></i>
@@ -51,7 +52,6 @@ export class TabBarComponent {
   private readonly router = inject(Router);
 
   name(path: string): string { return path.split('/').pop() ?? path; }
-  icon(path: string) { return fileIcon(this.name(path)); }
 
   activate(path: string): void {
     this.router.navigateByUrl(urlForFile(path));
