@@ -80,6 +80,7 @@ function readmeMd(me: any, cvUrl: string): string {
 - **Apps web fullstack** — front + back, du prototype à la production.
 - **Intégration d'IA produit** — assistants conversationnels, chat, jusqu'au LLM **100 % navigateur**.
 - **Open-source** — plus de 50 packages npm publiés, dont **aparté** et sa suite.
+- **Modèles d'IA spécialisés** — entraînés pour une tâche précise, à partir de 133 Ko, et exécutés sur l'appareil.
 - **De bout en bout** — architecture, API, DevOps, déploiement.
 
 ## 🌟 Projet phare
@@ -93,6 +94,10 @@ function readmeMd(me: any, cvUrl: string): string {
 **aparté Desk pour Filament** — quand l'IA ne sait plus répondre, elle passe la main : quelqu'un de l'équipe reprend la conversation, dans le même chat. → [voir le projet](/projects/apps/aparte-desk-pour-filament)
 
 **DevKit for Strapi** — l'extension VS Code et le serveur MCP qui donnent à l'éditeur, et aux agents IA, une compréhension exacte d'un projet Strapi. → [voir le projet](/projects/packages/devkit-for-strapi)
+
+## 🧠 Mes modèles d'IA
+
+**Entraînés et publiés sur Hugging Face** : [privacy](/projects/models/aparte-privacy) et [secrets](/projects/models/aparte-secrets) protègent un message avant son envoi, [titler](/projects/models/aparte-titler) nomme les conversations, [product-reader](/projects/models/aparte-product-reader) répond d'après une fiche produit, et les [souffleurs](/projects/models/souffleurs) spécialisent un LLM dans le navigateur.
 
 ---
 
@@ -185,6 +190,7 @@ function projectMd(p: any): string {
   const links: string[] = [];
   if (p.link_demo) links.push(`- [🔗 Démo](${httpify(p.link_demo)})`);
   if (p.github_link) links.push(`- [💻 Code source](${httpify(p.github_link)})`);
+  if (p.link_model) links.push(`- [🤗 Hugging Face](${httpify(p.link_model)})`);
   // Le champ `link_npm` accueille aussi les paquets Composer : le libellé suit l'adresse.
   const registry = String(p.link_npm || '').includes('packagist.org') ? 'Packagist' : 'npm';
   if (p.link_npm) links.push(`- [📦 ${registry}](${httpify(p.link_npm)})`);
@@ -260,9 +266,10 @@ export default ({ strapi }: { strapi: any }) => ({
     });
 
     // Sous-dossiers par type : packages (npm, Packagist), landings (self-hosted), apps (le reste),
-    // archives (anciens projets, marqués `archived`).
+    // models (modèles d'IA publiés sur Hugging Face), archives (anciens projets, marqués `archived`).
     const projectCategory = (p: any): string => {
       if (p.archived) return 'archives';
+      if (p.link_model) return 'models';
       if (p.link_npm) return 'packages';
       if (typeof p.link_demo === 'string' && p.link_demo.includes('//api.paulrichez.fr/')) return 'landings';
       return 'apps';

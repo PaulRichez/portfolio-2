@@ -325,24 +325,99 @@ Une application de bureau pour les développeurs qui font tourner leurs modèles
           codings: ["Electron", "React", "TypeScript", "Node.js", "Web Components"]
         },
         {
-          title: "Petits modèles embarqués",
-          icon: "assets/images/projects/aparte.svg",
-          image: "assets/images/petits-modeles.jpg",
-          link_demo: "https://apartejs.dev/models/",
-          github_link: "https://github.com/apartejs",
-          link_npm: "https://www.npmjs.com/org/aparte",
-          description: `### Petits modèles embarqués — une tâche chacun, sur l'appareil
+          title: "aparte-privacy",
+          icon: "assets/images/tech/transformers-js.svg",
+          image: "assets/images/aparte-privacy.jpg",
+          link_demo: "https://apartejs.dev/models/privacy/",
+          link_model: "https://huggingface.co/apartejs/aparte-privacy",
+          github_link: "https://github.com/apartejs/aparte-privacy-model",
+          link_npm: "https://www.npmjs.com/package/@aparte/privacy",
+          description: `### aparte-privacy — les données personnelles masquées avant l'envoi
 
-Des modèles entraînés pour **un seul travail**, là où appeler un LLM serait trop lourd. Ils tournent dans le navigateur ou dans Node, sans appel d'API : le texte ne quitte pas l'appareil.
+Un modèle de **196 Ko** qui repère les données personnelles dans un texte, directement sur l'appareil : noms, adresses, emails, téléphones, adresses web, dates et numéros de compte. Posé devant un LLM, il remplace chaque valeur par un repère avant l'envoi, puis la remet dans la réponse.
 
-- **aparte-privacy** (196 Ko) repère les données personnelles : noms, adresses, emails, téléphones, dates, numéros de compte
-- **aparte-secrets** (196 Ko) trouve les mots de passe, clés d'API et jetons, même au milieu d'une phrase ; aussi en ligne de commande et en GitHub Action
-- **aparte-titler** (133 Ko) donne un titre à une conversation, en 17 langues européennes
-- **aparte-product-reader** (3,9 Mo par langue) répond aux questions d'un acheteur en citant la fiche produit, en français et en anglais
-
-Publiés sur npm et Hugging Face avec leurs mesures ; les trois premiers existent aussi en **Swift et Kotlin** pour iOS et Android.`,
+- **Rien ne sort de l'appareil** : ni appel d'API, ni réseau, quelques millisecondes par message
+- **Mesuré, limites comprises** : F1 strict de 0,92 sur son jeu de test français et anglais, toutes catégories confondues ; les noms de personnes restent le plus difficile (0,77)
+- **Partout** : navigateur et Node, Android et JVM en Kotlin, iOS et macOS en Swift
+- Open source (MIT)`,
           ranking: 3,
-          codings: ["JavaScript", "WebAssembly", "Kotlin", "Swift"]
+          codings: ["JavaScript", "Kotlin", "Swift"]
+        },
+        {
+          title: "aparte-secrets",
+          icon: "assets/images/tech/transformers-js.svg",
+          image: "assets/images/aparte-secrets.jpg",
+          link_demo: "https://apartejs.dev/models/secrets/",
+          link_model: "https://huggingface.co/apartejs/aparte-secrets",
+          github_link: "https://github.com/apartejs/aparte-secrets-model",
+          link_npm: "https://www.npmjs.com/package/@aparte/secrets",
+          description: `### aparte-secrets — un mot de passe repéré avant de partir
+
+Un modèle de **196 Ko** qui trouve les mots de passe, clés d'API, jetons et clés privées. Il ne suit pas une liste de motifs : il lit la valeur **et son contexte**, donc il repère aussi un mot de passe glissé dans une phrase.
+
+- **168 597 paramètres**, entraînés de zéro pour cette seule tâche
+- **Mesuré** : F1 strict de 0,76 sur des messages de chat ; environ 0,17 fausse alerte pour 1 000 lignes sur deux dépôts publics sans secret
+- **Trois usages** : dans une page ou dans Node, en ligne de commande sur des fichiers ou des commits, et en [GitHub Action](https://github.com/apartejs/aparte-secrets-action)
+- Jeu d'évaluation et données d'entraînement publiés, runtimes Kotlin et Swift ; open source (MIT)`,
+          ranking: 3,
+          codings: ["JavaScript", "Kotlin", "Swift"]
+        },
+        {
+          title: "aparte-titler",
+          icon: "assets/images/tech/transformers-js.svg",
+          image: "assets/images/aparte-titler.jpg",
+          link_demo: "https://apartejs.dev/models/titler/",
+          link_model: "https://huggingface.co/apartejs/aparte-titler",
+          github_link: "https://github.com/apartejs/aparte-titler-model",
+          link_npm: "https://www.npmjs.com/package/@aparte/titler",
+          description: `### aparte-titler — un titre pour chaque conversation, en 133 Ko
+
+Donne un titre à une conversation à partir de son premier message, sans appel d'API. Le modèle choisit 3 à 6 mots du message : il ne peut donc rien inventer.
+
+- **17 langues européennes** dans un seul fichier de 133 Ko ; 41 Ko pour une seule langue
+- **Quelques millisecondes** sur un cœur de processeur
+- **Distillé d'un modèle de 2,4 Go**, dont il atteint 94 % du score sur les six langues comparables
+- Jeu d'évaluation et données d'entraînement publiés, runtimes Kotlin et Swift ; open source (MIT)`,
+          ranking: 3,
+          codings: ["JavaScript", "Kotlin", "Swift"]
+        },
+        {
+          title: "aparte-product-reader",
+          icon: "assets/images/tech/transformers-js.svg",
+          image: "assets/images/aparte-product-reader.jpg",
+          link_demo: "https://apartejs.dev/models/product-reader/",
+          link_model: "https://huggingface.co/apartejs/aparte-product-reader",
+          github_link: "https://github.com/apartejs/aparte-product-reader-model",
+          link_npm: "https://www.npmjs.com/package/@aparte/product-reader",
+          description: `### aparte-product-reader — la fiche produit répond aux questions
+
+Répond à la question d'un acheteur à partir de la page qu'il est en train de lire. Le modèle trouve la phrase qui répond, dit **oui** ou **non** quand il est sûr, et cite la page mot pour mot. Si la page ne le dit pas, il se tait.
+
+- **3,9 Mo par langue**, en français et en anglais : 11,7 millions de paramètres, compressés à 2 bits
+- **Sur l'appareil**, en WebAssembly : environ 0,3 s pour une page courte
+- **Aucun chiffre réécrit** : prix, tailles et références sont toujours cités, jamais reformulés
+- Open source (MIT)`,
+          ranking: 3,
+          codings: ["JavaScript", "WebAssembly"]
+        },
+        {
+          title: "Souffleurs",
+          icon: "assets/images/tech/transformers-js.svg",
+          image: "assets/images/aparte-souffleurs.jpg",
+          link_demo: "https://mon.apartejs.dev",
+          link_model: "https://huggingface.co/apartejs/aparte-souffleurs",
+          github_link: "https://github.com/apartejs/monapartejs",
+          link_npm: null,
+          description: `### Les souffleurs — un LLM qui change de rôle à la volée
+
+Les modèles derrière [monaparté](/projects/apps/monaparte). Un **LLM de base unique**, LFM3 de Liquid AI (2 milliards de paramètres), et des **adaptateurs LoRA que j'ai entraînés**, chacun pour un rôle. Comme le souffleur au théâtre, l'adaptateur change selon la scène, l'acteur reste le même.
+
+- **Un souffleur mène la conversation** et décide quand appeler un outil ; un autre met en forme les documents
+- **Environ 90 Mo par rôle**, au lieu d'un modèle complet de 1,1 Go à chaque fois
+- **Dans le navigateur**, avec llama.cpp compilé en WebAssembly : aucun serveur d'inférence
+- Encore jeune : c'est la démonstration de ce qu'un assistant local sait faire, pas un concurrent des grands modèles hébergés`,
+          ranking: 3,
+          codings: ["WebAssembly"]
         },
         {
           title: "Unicorn VR Missions",

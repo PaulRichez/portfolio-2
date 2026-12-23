@@ -548,6 +548,7 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
     icon: Schema.Attribute.String;
     image: Schema.Attribute.Text;
     link_demo: Schema.Attribute.String;
+    link_model: Schema.Attribute.String;
     link_npm: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<

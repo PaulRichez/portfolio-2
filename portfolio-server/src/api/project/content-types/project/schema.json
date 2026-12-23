@@ -42,6 +42,9 @@
     "icon": {
       "type": "string"
     },
+    "link_model": {
+      "type": "string"
+    },
     "archived": {
       "type": "boolean",
       "default": false

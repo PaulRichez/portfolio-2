@@ -66,7 +66,7 @@ export class ExplorerComponent {
   private readonly router = inject(Router);
 
   readonly rootOpen = signal(true);
-  readonly expanded = signal<Set<string>>(new Set(['cv', 'projects', 'projects/apps', 'projects/packages']));
+  readonly expanded = signal<Set<string>>(new Set(['cv', 'projects', 'projects/apps', 'projects/models', 'projects/packages']));
 
   readonly rows = computed<Row[]>(() => {
     const out: Row[] = [];
